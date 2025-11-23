@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JustBee - Accessibility Settings</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: #F8F9FA;
+            color: #1A1A1A;
+            line-height: 1.6;
+            max-width: 428px;
+            margin: 0 auto;
+            box-shadow: 0 0 40px rgba(0,0,0,0.1);
+        }
+
+        /* Mobile Status Bar */
+        .status-bar {
+            background: #000000;
+            color: white;
+            padding: 8px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .status-left {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .status-right {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .battery {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .container {
+            background: white;
+            min-height: calc(100vh - 32px);
+            padding: 24px 20px;
+        }
+
+        .progress-bar {
+            height: 4px;
+            background: #E0E0E0;
+            border-radius: 2px;
+            margin-bottom: 24px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 60%;
+            background: linear-gradient(90deg, #FFB800 0%, #FF8C00 100%);
+            border-radius: 2px;
+        }
+
+        .step-indicator {
+            font-size: 13px;
+            color: #999999;
+            margin-bottom: 8px;
+        }
+
+        h1 {
+            font-size: 26px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #1A1A1A;
+        }
+
+        .subtitle {
+            color: #666666;
+            font-size: 15px;
+            margin-bottom: 32px;
+            line-height: 1.5;
+        }
+
+        .settings-group {
+            margin-bottom: 32px;
+        }
+
+        .settings-group h2 {
+            font-size: 17px;
+            font-weight: 600;
+            color: #1A1A1A;
+            margin-bottom: 12px;
+        }
+
+        .setting-item {
+            margin-bottom: 20px;
+        }
+
+        .setting-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: #1A1A1A;
+            margin-bottom: 10px;
+        }
+
+        .radio-group {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .radio-group.four-col {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .radio-option input[type="radio"] {
+            display: none;
+        }
+
+        .radio-option label {
+            display: block;
+            padding: 12px 8px;
+            border: 2px solid #E0E0E0;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: white;
+            font-size: 14px;
+            font-weight: 500;
+            color: #1A1A1A;
+        }
+
+        .radio-option input[type="radio"]:checked + label {
+            border-color: #FFB800;
+            background: #FFF9E6;
+            color: #1A1A1A;
+        }
+
+        .preview-box {
+            margin-top: 12px;
+            padding: 16px;
+            background: #F8F9FA;
+            border-radius: 8px;
+            border: 2px solid #E0E0E0;
+        }
+
+        .preview-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #999999;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+        }
+
+        .preview-text {
+            font-size: 16px;
+            line-height: 1.5;
+            color: #1A1A1A;
+        }
+
+        /* Beeline Reading Mode - gradient effect */
+        .preview-text.beeline {
+            background: linear-gradient(90deg,
+                rgba(100, 149, 237, 0.3) 0%,
+                rgba(100, 149, 237, 0.15) 50%,
+                rgba(100, 149, 237, 0.05) 100%);
+            padding: 4px;
+            border-radius: 4px;
+        }
+
+        /* Bionic Reading Mode - bold first part of words */
+        .preview-text.bionic .word {
+            font-weight: 400;
+        }
+
+        .preview-text.bionic .word-start {
+            font-weight: 700;
+        }
+
+        .toggle-switch {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 0;
+            border-bottom: 1px solid #F0F0F0;
+        }
+
+        .toggle-switch:last-child {
+            border-bottom: none;
+        }
+
+        .toggle-info {
+            flex: 1;
+        }
+
+        .toggle-title {
+            font-size: 15px;
+            font-weight: 500;
+            color: #1A1A1A;
+            margin-bottom: 2px;
+        }
+
+        .toggle-description {
+            font-size: 13px;
+            color: #666666;
+            line-height: 1.4;
+        }
+
+        .switch {
+            position: relative;
+            width: 52px;
+            height: 32px;
+            flex-shrink: 0;
+        }
+
+        .switch input {
+            display: none;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #E0E0E0;
+            transition: 0.3s;
+            border-radius: 32px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 24px;
+            width: 24px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: 0.3s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: #FFB800;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(20px);
+        }
+
+        .button-group-nav {
+            display: flex;
+            gap: 12px;
+            margin-top: 32px;
+            padding-top: 24px;
+            border-top: 1px solid #E0E0E0;
+        }
+
+        .btn-secondary {
+            padding: 14px 24px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #666666;
+            background: white;
+            border: 2px solid #E0E0E0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            flex: 1;
+            padding: 14px 24px;
+            font-size: 16px;
+            font-weight: 600;
+            color: white;
+            background: linear-gradient(135deg, #FFB800 0%, #FF8C00 100%);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.1s ease;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Mobile Status Bar -->
+    <div class="status-bar">
+        <div class="status-left">
+            <span>9:41</span>
+        </div>
+        <div class="status-right">
+            <span>●●●●</span>
+            <span>WiFi</span>
+            <span class="battery">100%</span>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="step-indicator">Step 3 of 5</div>
+        <div class="progress-bar">
+            <div class="progress-fill"></div>
+        </div>
+
+        <h1>Customize your reading experience</h1>
+        <p class="subtitle">Choose settings that work best for you. You can always change these later in Settings.</p>
+
+        <div class="settings-group">
+            <h2>Reading Mode</h2>
+            <div class="setting-item">
+                <span class="setting-label">How would you like text to appear?</span>
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" id="reading-normal" name="reading-mode" value="normal" checked>
+                        <label for="reading-normal">Normal</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="reading-beeline" name="reading-mode" value="beeline">
+                        <label for="reading-beeline">Beeline</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="reading-bionic" name="reading-mode" value="bionic">
+                        <label for="reading-bionic">Bionic</label>
+                    </div>
+                </div>
+                <div class="preview-box">
+                    <div class="preview-label">Preview</div>
+                    <p class="preview-text" id="readingPreview">
+                        This is how your text will appear throughout the app. Choose the mode that feels most comfortable for your reading style.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="settings-group">
+            <h2>Typography</h2>
+
+            <div class="setting-item">
+                <span class="setting-label">Font Size</span>
+                <div class="radio-group four-col">
+                    <div class="radio-option">
+                        <input type="radio" id="size-small" name="font-size" value="small">
+                        <label for="size-small">Small</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="size-medium" name="font-size" value="medium" checked>
+                        <label for="size-medium">Medium</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="size-large" name="font-size" value="large">
+                        <label for="size-large">Large</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="size-xlarge" name="font-size" value="xlarge">
+                        <label for="size-xlarge">Extra Large</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="setting-item">
+                <span class="setting-label">Line Spacing</span>
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" id="spacing-comfortable" name="line-spacing" value="comfortable" checked>
+                        <label for="spacing-comfortable">Comfortable</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="spacing-wide" name="line-spacing" value="wide">
+                        <label for="spacing-wide">Wide</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="spacing-extra" name="line-spacing" value="extra-wide">
+                        <label for="spacing-extra">Extra Wide</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="setting-item">
+                <span class="setting-label">Letter Spacing</span>
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" id="letter-normal" name="letter-spacing" value="normal" checked>
+                        <label for="letter-normal">Normal</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="letter-wide" name="letter-spacing" value="wide">
+                        <label for="letter-wide">Wide</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="settings-group">
+            <h2>Additional Preferences</h2>
+
+            <div class="toggle-switch">
+                <div class="toggle-info">
+                    <div class="toggle-title">Summarize long posts</div>
+                    <div class="toggle-description">AI summaries for posts over 500 characters</div>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="toggle-switch">
+                <div class="toggle-info">
+                    <div class="toggle-title">Reduced motion</div>
+                    <div class="toggle-description">Minimize animations and transitions</div>
+                </div>
+                <label class="switch">
+                    <input type="checkbox">
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+
+        <div class="button-group-nav">
+            <button class="btn-secondary">Back</button>
+            <button class="btn-primary">Continue</button>
+        </div>
+    </div>
+
+    <script>
+        // Reading Mode Preview
+        const readingModes = document.querySelectorAll('input[name="reading-mode"]');
+        const previewText = document.getElementById('readingPreview');
+        const originalText = 'This is how your text will appear throughout the app. Choose the mode that feels most comfortable for your reading style.';
+
+        function applyBionicReading(text) {
+            const words = text.split(' ');
+            return words.map(word => {
+                if (word.length <= 2) return word;
+                const splitPoint = Math.ceil(word.length * 0.5);
+                const start = word.substring(0, splitPoint);
+                const end = word.substring(splitPoint);
+                return `<span class="word"><span class="word-start">${start}</span>${end}</span>`;
+            }).join(' ');
+        }
+
+        function updateReadingMode() {
+            const selectedMode = document.querySelector('input[name="reading-mode"]:checked').value;
+
+            previewText.className = 'preview-text';
+
+            if (selectedMode === 'normal') {
+                previewText.innerHTML = originalText;
+            } else if (selectedMode === 'beeline') {
+                previewText.classList.add('beeline');
+                previewText.innerHTML = originalText;
+            } else if (selectedMode === 'bionic') {
+                previewText.classList.add('bionic');
+                previewText.innerHTML = applyBionicReading(originalText);
+            }
+        }
+
+        readingModes.forEach(radio => {
+            radio.addEventListener('change', updateReadingMode);
+        });
+
+        // Font Size Preview
+        const fontSizes = document.querySelectorAll('input[name="font-size"]');
+        fontSizes.forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                const size = e.target.value;
+                if (size === 'small') previewText.style.fontSize = '14px';
+                else if (size === 'medium') previewText.style.fontSize = '16px';
+                else if (size === 'large') previewText.style.fontSize = '18px';
+                else if (size === 'xlarge') previewText.style.fontSize = '20px';
+            });
+        });
+
+        // Line Spacing Preview
+        const lineSpacings = document.querySelectorAll('input[name="line-spacing"]');
+        lineSpacings.forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                const spacing = e.target.value;
+                if (spacing === 'comfortable') previewText.style.lineHeight = '1.5';
+                else if (spacing === 'wide') previewText.style.lineHeight = '1.75';
+                else if (spacing === 'extra-wide') previewText.style.lineHeight = '2.0';
+            });
+        });
+
+        // Letter Spacing Preview
+        const letterSpacings = document.querySelectorAll('input[name="letter-spacing"]');
+        letterSpacings.forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                const spacing = e.target.value;
+                if (spacing === 'normal') previewText.style.letterSpacing = '0';
+                else if (spacing === 'wide') previewText.style.letterSpacing = '0.05em';
+            });
+        });
+    </script>
+</body>
+</html>
